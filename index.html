@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collection Sales</title>
+<style>
+body {margin:0;font-family:Arial,sans-serif;background:#f5f5f5;}
+header {background:#000;color:#fff;padding:30px;text-align:center;}
+.cart {position:fixed;top:20px;right:20px;background:#000;color:#fff;padding:10px 15px;border-radius:20px;}
+.products {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;padding:30px;}
+.product {background:#fff;padding:15px;border-radius:10px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.1);}
+.product img {width:100%;border-radius:10px;}
+.price {font-weight:bold;margin:10px 0;}
+button {background:#000;color:#fff;border:none;padding:12px;width:100%;cursor:pointer;border-radius:5px;}
+.checkout {background:#fff;margin:20px;padding:25px;border-radius:10px;text-align:center;}
+.checkout button {background:#25D366;font-size:16px;}
+footer {background:#000;color:#fff;text-align:center;padding:15px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Collection Sales</h1>
+<p>Koleksi terbaik • Harga terbaik</p>
+</header>
+
+<div class="cart">🛒 <span id="cartCount">0</span></div>
+
+<section class="products">
+<div class="product">
+<img src="https://via.placeholder.com/300">
+<h3>Jaket Premium</h3>
+<p class="price">Rp 250.000</p>
+<button onclick="add('Jaket Premium',250000)">Tambah</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/300">
+<h3>Kaos Eksklusif</h3>
+<p class="price">Rp 120.000</p>
+<button onclick="add('Kaos Eksklusif',120000)">Tambah</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/300">
+<h3>Sepatu Trendy</h3>
+<p class="price">Rp 450.000</p>
+<button onclick="add('Sepatu Trendy',450000)">Tambah</button>
+</div>
+</section>
+
+<section class="checkout">
+<h2>Checkout</h2>
+<p id="total">Total: Rp 0</p>
+<button onclick="checkout()">Pesan via WhatsApp</button>
+</section>
+
+<footer>© 2025 Collection Sales</footer>
+
+<script>
+let cart=[], total=0;
+function add(n,p){cart.push({n,p});total+=p;
+document.getElementById('cartCount').innerText=cart.length;
+document.getElementById('total').innerText='Total: Rp '+total.toLocaleString('id-ID');}
+function checkout(){
+if(!cart.length){alert('Keranjang kosong');return;}
+let t='Halo Collection Sales,%0ASaya mau pesan:%0A';
+cart.forEach((i,x)=>{t+=`${x+1}. ${i.n} - Rp ${i.p.toLocaleString('id-ID')}%0A`;});
+t+=`%0ATotal: Rp ${total.toLocaleString('id-ID')}`;
+let phone='6281234567890';
+window.open(`https://wa.me/${phone}?text=${t}`);
+}
+</script>
+
+</body>
+</html>
